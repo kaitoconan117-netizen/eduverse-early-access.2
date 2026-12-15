@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#10152b" />
+  <title>EDUVERSE — Early Access</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><div><b>EDUVERSE</b><small>LEGENDS OF KNOWLEDGE</small></div></div>
+    <div class="version">EARLY ACCESS <b>v0.1.0</b></div>
+    <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+  </header>
+
+  <section id="welcome" class="welcome panel">
+    <div class="eyebrow">A NEW WORLD AWAITS</div>
+    <h1>Knowledge is<br><em>your greatest power.</em></h1>
+    <p>Terokai alam fantasi, selesaikan cabaran ilmu dan bina legenda anda.</p>
+    <label class="field-label" for="playerName">Nama pengembara</label>
+    <input id="playerName" maxlength="16" value="Pengembara" />
+    <button id="startBtn" class="primary">MASUK KE DUNIA <span>→</span></button>
+    <div class="welcome-foot">FREE EARLY ACCESS · PLAYABLE PROTOTYPE</div>
+  </section>
+
+  <section class="hud hidden" id="hud">
+    <div class="player-card panel">
+      <div class="avatar">✧</div>
+      <div class="player-info"><b id="hudName">Pengembara</b><small>Pengembara · Lv. 1</small><div class="xp"><i></i></div></div>
+    </div>
+    <div class="objective panel"><small>QUEST AKTIF</small><b>Ujian Pengetahuan Pertama</b><span>Temui Kristal Ilmu di hadapan.</span></div>
+    <div class="hud-right"><div class="online panel"><i></i> <span id="onlineCount">1</span> pengembara</div><button id="questBtn" class="small-btn">QUEST</button></div>
+    <div class="controls-hint panel">WASD / anak panah: bergerak · SPACE: lompat · Klik: serang</div>
+  </section>
+
+  <div id="mobileControls" class="mobile-controls hidden">
+    <div class="dpad">
+      <button data-move="forward">▲</button>
+      <div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+    </div>
+    <div class="action-pad"><button id="jumpBtn">JUMP</button><button id="attackBtn">✦</button></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <section id="quizModal" class="modal hidden">
+    <div class="modal-card panel">
+      <button id="closeQuiz" class="close">×</button>
+      <div class="eyebrow">TRIAL OF KNOWLEDGE · QUEST</div>
+      <h2>Cabaran Kristal Ilmu</h2>
+      <p id="question">Berapakah 7 × 8?</p>
+      <div id="answers" class="answers"></div>
+      <div id="quizFeedback" class="feedback"></div>
+    </div>
+  </section>
+
+  <section id="menuModal" class="modal hidden">
+    <div class="modal-card panel">
+      <button id="closeMenu" class="close">×</button>
+      <div class="eyebrow">ADVENTURER MENU</div><h2>Menu Pengembara</h2>
+      <div class="menu-grid">
+        <button id="mapBtn">🗺️<span>Peta Dunia</span></button>
+        <button id="inventoryBtn">🎒<span>Inventori</span></button>
+        <button id="learnBtn">📘<span>Akademi Ilmu</span></button>
+        <button id="feedbackBtn">💬<span>Maklum balas</span></button>
+      </div>
+      <p class="muted">Ciri multiplayer memerlukan server online. Lihat README untuk deployment.</p>
+    </div>
+  </section>
+
+  <div id="crosshair">✦</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
